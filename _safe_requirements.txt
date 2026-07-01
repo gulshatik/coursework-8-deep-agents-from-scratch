@@ -1,0 +1,6 @@
+rich
+chromadb
+mcp
+requests
+beautifulsoup4
+openai

@@ -1,0 +1,30 @@
+===FILE: main.py===
+@@
+-from langchain.agents.deep_agent import DeepAgent
++# The DeepAgent class was moved in newer versions of LangChain.
++# Try importing it first; if that fails, fall back to the React agent from LangGraph,
++# which provides a compatible interface for this demo.
++try:
++    from langchain.agents.deep_agent import DeepAgent  # type: ignore
++except Exception:  # pragma: no cover
++    # Fallback implementation using LangGraph's create_react_agent
++    from langgraph.prebuilt import create_react_agent
++
++    class DeepAgent:
++        """
++        Minimal wrapper that mimics the interface of langchain.agents.deep_agent.DeepAgent.
++        It delegates to LangGraph's create_react_agent, which is sufficient for this demo.
++        """
++
++        @classmethod
++        def from_llm_and_tools(cls, llm, tools, verbose: bool = False):
++            # The original DeepAgent used a custom prompt; here we use the default one.
++            # We ignore `verbose` because create_react_agent does not expose it directly,
++            # but the agent will still log its steps if LangGraph's logging is enabled.
++            return create_react_agent(
++                llm=llm,
++                tools=tools,
++                prompt="You are a helpful assistant that can search the web and write files.",
++                checkpointer=None,  # No persistence needed for this demo
++            )
+***END***
